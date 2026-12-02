@@ -1,0 +1,46 @@
+{
+  "defs": {
+    "image": {
+      "properties": {
+        "image": {
+          "accept": [
+            "image/*"
+          ],
+          "type": "blob"
+        },
+        "alt": {
+          "type": "string",
+          "maxGraphemes": 2000,
+          "maxLength": 20000
+        },
+        "aspectRatio": {
+          "ref": "#aspectRatio",
+          "type": "ref"
+        }
+      },
+      "required": [
+        "image"
+      ],
+      "type": "object"
+    },
+    "aspectRatio": {
+      "properties": {
+        "width": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "height": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "studio.awoo.defs",
+  "lexicon": 1
+}

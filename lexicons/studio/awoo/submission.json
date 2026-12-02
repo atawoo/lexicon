@@ -1,14 +1,14 @@
 {
   "defs": {
     "main": {
-      "description": "A piece of work in an artist's gallery.",
       "key": "tid",
       "record": {
         "properties": {
           "title": {
             "type": "string",
-            "maxGraphemes": 300,
-            "maxLength": 3000
+            "maxGraphemes": 64,
+            "maxLength": 640,
+            "minGraphemes": 1
           },
           "description": {
             "type": "string",
@@ -18,25 +18,19 @@
           "media": {
             "items": {
               "refs": [
-                "#image"
+                "studio.awoo.defs#image"
               ],
               "type": "union"
             },
-            "maxLength": 100,
+            "maxLength": 1,
             "minLength": 1,
             "type": "array"
           },
-          "rating": {
-            "type": "string",
-            "description": "Treat unknown values as the strictest rating.",
-            "knownValues": [
-              "general",
-              "mature",
-              "adult"
-            ]
+          "cover": {
+            "ref": "studio.awoo.defs#image",
+            "type": "ref"
           },
           "labels": {
-            "description": "Self-labels mirroring rating, for apps that do not know this lexicon.",
             "refs": [
               "com.atproto.label.defs#selfLabels"
             ],
@@ -50,40 +44,12 @@
         "required": [
           "title",
           "media",
-          "rating",
+          "labels",
           "createdAt"
         ],
         "type": "object"
       },
       "type": "record"
-    },
-    "image": {
-      "properties": {
-        "image": {
-          "accept": [
-            "image/*"
-          ],
-          "maxSize": 50000000,
-          "type": "blob"
-        },
-        "alt": {
-          "type": "string",
-          "maxGraphemes": 2000,
-          "maxLength": 10000
-        },
-        "width": {
-          "minimum": 1,
-          "type": "integer"
-        },
-        "height": {
-          "minimum": 1,
-          "type": "integer"
-        }
-      },
-      "required": [
-        "image"
-      ],
-      "type": "object"
     }
   },
   "id": "studio.awoo.submission",
