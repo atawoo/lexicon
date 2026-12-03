@@ -6,11 +6,17 @@
     "strict": true,
     "declaration": true,
     "outDir": "dist",
-    "rootDir": "src",
+    "rootDir": ".",
     "skipLibCheck": true,
     "verbatimModuleSyntax": true,
     "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": true
   },
-  "include": ["src"]
+  "include": [
+    "src",
+    "generated"
+  ],
+  "exclude": [
+    "src/lexicons"
+  ]
 }

@@ -40,7 +40,7 @@ jobs:
       - run: npm test
 
       - name: Fail if generated files are stale
-        run: git diff --exit-code -- lexicons src/lexicons
+        run: git diff --exit-code -- generated
 
       - name: Publish new version
         run: |

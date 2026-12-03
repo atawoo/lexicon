@@ -1,2 +1,2 @@
-export * from './lexicons/index.ts';
-export * from './tag.ts';
+export * from '../generated/index.ts';
+export * from './lib/tag.ts';

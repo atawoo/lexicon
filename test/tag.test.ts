@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { isNormalizedTag, normalizeTag } from '../src/tag.ts';
+import { isNormalizedTag, normalizeTag } from '../src/lib/tag.ts';
 
 test('normalizes case, whitespace and underscores', () => {
 	assert.equal(normalizeTag('Red Fox'), 'red_fox');
