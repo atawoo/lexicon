@@ -1,0 +1,41 @@
+{
+  "defs": {
+    "main": {
+      "errors": [
+        {
+          "name": "ProfileNotFound"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "profile": {
+              "ref": "studio.awoo.actor.defs#profileView",
+              "type": "ref"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "actor": {
+            "type": "string",
+            "format": "at-identifier"
+          }
+        },
+        "required": [
+          "actor"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "studio.awoo.actor.getProfile",
+  "lexicon": 1
+}

@@ -1,0 +1,44 @@
+{
+  "defs": {
+    "main": {
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "submissions": {
+              "items": {
+                "ref": "studio.awoo.gallery.defs#submissionViewBasic",
+                "type": "ref"
+              },
+              "type": "array"
+            },
+            "cursor": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "submissions"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "limit": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "cursor": {
+            "type": "string"
+          }
+        },
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "studio.awoo.gallery.browseSubmissions",
+  "lexicon": 1
+}

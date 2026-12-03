@@ -1,0 +1,41 @@
+{
+  "defs": {
+    "main": {
+      "errors": [
+        {
+          "name": "SubmissionNotFound"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "submission": {
+              "ref": "studio.awoo.gallery.defs#submissionView",
+              "type": "ref"
+            }
+          },
+          "required": [
+            "submission"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "uri": {
+            "type": "string",
+            "format": "at-uri"
+          }
+        },
+        "required": [
+          "uri"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "studio.awoo.gallery.getSubmission",
+  "lexicon": 1
+}

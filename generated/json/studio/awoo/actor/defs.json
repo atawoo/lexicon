@@ -1,0 +1,87 @@
+{
+  "defs": {
+    "profileViewBasic": {
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        },
+        "handle": {
+          "type": "string",
+          "format": "handle"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "did",
+        "handle"
+      ],
+      "type": "object"
+    },
+    "profileView": {
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        },
+        "handle": {
+          "type": "string",
+          "format": "handle"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "string",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string"
+        },
+        "banner": {
+          "type": "string",
+          "format": "uri"
+        },
+        "commissionStatus": {
+          "type": "string",
+          "knownValues": [
+            "open",
+            "closed",
+            "waitlist"
+          ]
+        },
+        "links": {
+          "items": {
+            "ref": "studio.awoo.actor.profile#link",
+            "type": "ref"
+          },
+          "type": "array"
+        },
+        "featured": {
+          "items": {
+            "ref": "studio.awoo.gallery.defs#submissionViewBasic",
+            "type": "ref"
+          },
+          "type": "array"
+        },
+        "indexedAt": {
+          "type": "string",
+          "format": "datetime"
+        }
+      },
+      "required": [
+        "did",
+        "handle"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "studio.awoo.actor.defs",
+  "lexicon": 1
+}

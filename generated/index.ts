@@ -1,9 +1,15 @@
+export * as StudioAwooActorDefs from "./types/studio/awoo/actor/defs.js";
+export * as StudioAwooActorGetProfile from "./types/studio/awoo/actor/getProfile.js";
 export * as StudioAwooActorProfile from "./types/studio/awoo/actor/profile.js";
 export * as StudioAwooDefs from "./types/studio/awoo/defs.js";
 export * as StudioAwooDictionaryTag from "./types/studio/awoo/dictionary/tag.js";
 export * as StudioAwooFeedFavorite from "./types/studio/awoo/feed/favorite.js";
+export * as StudioAwooGalleryBrowseSubmissions from "./types/studio/awoo/gallery/browseSubmissions.js";
+export * as StudioAwooGalleryDefs from "./types/studio/awoo/gallery/defs.js";
 export * as StudioAwooGalleryFolder from "./types/studio/awoo/gallery/folder.js";
 export * as StudioAwooGalleryFolderItem from "./types/studio/awoo/gallery/folderItem.js";
+export * as StudioAwooGalleryGetGallery from "./types/studio/awoo/gallery/getGallery.js";
+export * as StudioAwooGalleryGetSubmission from "./types/studio/awoo/gallery/getSubmission.js";
 export * as StudioAwooGallerySubmission from "./types/studio/awoo/gallery/submission.js";
 export * as StudioAwooGraphBlock from "./types/studio/awoo/graph/block.js";
 export * as StudioAwooGraphWatch from "./types/studio/awoo/graph/watch.js";

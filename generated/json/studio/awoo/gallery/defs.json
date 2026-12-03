@@ -1,0 +1,155 @@
+{
+  "defs": {
+    "submissionViewBasic": {
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "author": {
+          "ref": "studio.awoo.actor.defs#profileViewBasic",
+          "type": "ref"
+        },
+        "title": {
+          "type": "string"
+        },
+        "thumb": {
+          "type": "string",
+          "format": "uri"
+        },
+        "aspectRatio": {
+          "ref": "studio.awoo.defs#aspectRatio",
+          "type": "ref"
+        },
+        "mediaType": {
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "ref": "com.atproto.label.defs#label",
+            "type": "ref"
+          },
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "indexedAt": {
+          "type": "string",
+          "format": "datetime"
+        }
+      },
+      "required": [
+        "uri",
+        "author",
+        "title",
+        "thumb",
+        "mediaType",
+        "createdAt",
+        "indexedAt"
+      ],
+      "type": "object"
+    },
+    "submissionView": {
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid"
+        },
+        "author": {
+          "ref": "studio.awoo.actor.defs#profileViewBasic",
+          "type": "ref"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "thumb": {
+          "type": "string",
+          "format": "uri"
+        },
+        "aspectRatio": {
+          "ref": "studio.awoo.defs#aspectRatio",
+          "type": "ref"
+        },
+        "mediaType": {
+          "type": "string"
+        },
+        "media": {
+          "items": {
+            "refs": [
+              "#imageView"
+            ],
+            "type": "union"
+          },
+          "type": "array"
+        },
+        "labels": {
+          "items": {
+            "ref": "com.atproto.label.defs#label",
+            "type": "ref"
+          },
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "indexedAt": {
+          "type": "string",
+          "format": "datetime"
+        }
+      },
+      "required": [
+        "uri",
+        "cid",
+        "author",
+        "title",
+        "thumb",
+        "mediaType",
+        "media",
+        "createdAt",
+        "indexedAt"
+      ],
+      "type": "object"
+    },
+    "imageView": {
+      "properties": {
+        "thumb": {
+          "type": "string",
+          "format": "uri"
+        },
+        "fullsize": {
+          "type": "string",
+          "format": "uri"
+        },
+        "original": {
+          "type": "string",
+          "format": "uri"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "aspectRatio": {
+          "ref": "studio.awoo.defs#aspectRatio",
+          "type": "ref"
+        }
+      },
+      "required": [
+        "thumb",
+        "fullsize",
+        "original"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "studio.awoo.gallery.defs",
+  "lexicon": 1
+}
