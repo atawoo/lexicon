@@ -1,0 +1,48 @@
+{
+  "defs": {
+    "main": {
+      "key": "tid",
+      "record": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxGraphemes": 64,
+            "maxLength": 640,
+            "minGraphemes": 1
+          },
+          "description": {
+            "type": "string",
+            "maxGraphemes": 2000,
+            "maxLength": 20000
+          },
+          "cover": {
+            "accept": [
+              "image/*"
+            ],
+            "type": "blob"
+          },
+          "sortMode": {
+            "type": "string",
+            "knownValues": [
+              "manual",
+              "newest"
+            ],
+            "maxLength": 64
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        },
+        "required": [
+          "name",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "type": "record"
+    }
+  },
+  "id": "studio.awoo.folder",
+  "lexicon": 1
+}

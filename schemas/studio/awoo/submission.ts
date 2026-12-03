@@ -1,4 +1,4 @@
-import { array, document, object, record, ref, required, string, union } from '@atcute/lexicon-doc/builder';
+import { array, blob, document, object, record, ref, required, string, union } from '@atcute/lexicon-doc/builder';
 
 export default document({
 	id: 'studio.awoo.submission',
@@ -16,7 +16,7 @@ export default document({
 							items: union({ refs: [ref({ ref: 'studio.awoo.defs#image' })] }),
 						}),
 					),
-					cover: ref({ ref: 'studio.awoo.defs#image' }),
+					cover: blob({ accept: ['image/*'] }),
 					labels: required(union({ refs: [ref({ ref: 'com.atproto.label.defs#selfLabels' })] })),
 					createdAt: required(string({ format: 'datetime' })),
 				},

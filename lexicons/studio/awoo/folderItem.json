@@ -1,0 +1,36 @@
+{
+  "defs": {
+    "main": {
+      "key": "any",
+      "record": {
+        "properties": {
+          "folder": {
+            "type": "string",
+            "format": "at-uri"
+          },
+          "subject": {
+            "type": "string",
+            "format": "at-uri"
+          },
+          "sortKey": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        },
+        "required": [
+          "folder",
+          "subject",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "type": "record"
+    }
+  },
+  "id": "studio.awoo.folderItem",
+  "lexicon": 1
+}

@@ -1,0 +1,101 @@
+{
+  "defs": {
+    "main": {
+      "key": "literal:self",
+      "record": {
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "maxGraphemes": 64,
+            "maxLength": 640
+          },
+          "description": {
+            "type": "string",
+            "maxGraphemes": 2560,
+            "maxLength": 25600
+          },
+          "avatar": {
+            "accept": [
+              "image/png",
+              "image/jpeg",
+              "image/webp"
+            ],
+            "maxSize": 1000000,
+            "type": "blob"
+          },
+          "banner": {
+            "accept": [
+              "image/png",
+              "image/jpeg",
+              "image/webp"
+            ],
+            "maxSize": 2000000,
+            "type": "blob"
+          },
+          "commissionStatus": {
+            "type": "string",
+            "knownValues": [
+              "open",
+              "closed",
+              "waitlist"
+            ],
+            "maxLength": 64
+          },
+          "featured": {
+            "items": {
+              "ref": "#featured",
+              "type": "ref"
+            },
+            "maxLength": 5,
+            "type": "array"
+          },
+          "links": {
+            "items": {
+              "ref": "#link",
+              "type": "ref"
+            },
+            "maxLength": 16,
+            "type": "array"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        },
+        "type": "object"
+      },
+      "type": "record"
+    },
+    "featured": {
+      "properties": {
+        "subject": {
+          "type": "string",
+          "format": "at-uri"
+        }
+      },
+      "required": [
+        "subject"
+      ],
+      "type": "object"
+    },
+    "link": {
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "label": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "maxLength": 640
+        }
+      },
+      "required": [
+        "uri"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "studio.awoo.profile",
+  "lexicon": 1
+}

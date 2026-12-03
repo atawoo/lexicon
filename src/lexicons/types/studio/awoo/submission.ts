@@ -9,9 +9,13 @@ const _mainSchema = /*#__PURE__*/ v.record(
 	/*#__PURE__*/ v.object(
 		{
 			"$type": /*#__PURE__*/ v.literal("studio.awoo.submission"),
-			get "cover"() {
-				return /*#__PURE__*/ v.optional(StudioAwooDefs.imageSchema)
-			},
+			/**
+			 * @accept image/*
+			 */
+			"cover": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.constrain(
+				/*#__PURE__*/ v.blob(),
+				[/*#__PURE__*/ v.blobAccept(["image/*"])]
+			)),
 			"createdAt": /*#__PURE__*/ v.datetimeString(),
 			/**
 			 * @maxLength 100000

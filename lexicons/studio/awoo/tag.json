@@ -1,0 +1,57 @@
+{
+  "defs": {
+    "main": {
+      "key": "any",
+      "record": {
+        "properties": {
+          "subject": {
+            "type": "string",
+            "format": "at-uri"
+          },
+          "present": {
+            "items": {
+              "ref": "#tag",
+              "type": "ref"
+            },
+            "maxLength": 256,
+            "type": "array"
+          },
+          "absent": {
+            "items": {
+              "ref": "#tag",
+              "type": "ref"
+            },
+            "maxLength": 256,
+            "type": "array"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        },
+        "required": [
+          "subject",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "type": "record"
+    },
+    "tag": {
+      "properties": {
+        "tag": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "maxLength": 640,
+          "minGraphemes": 1
+        }
+      },
+      "required": [
+        "tag"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "studio.awoo.tag",
+  "lexicon": 1
+}

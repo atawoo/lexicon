@@ -1,0 +1,41 @@
+{
+  "defs": {
+    "main": {
+      "key": "any",
+      "record": {
+        "properties": {
+          "subject": {
+            "refs": [
+              "#account"
+            ],
+            "type": "union"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        },
+        "required": [
+          "subject",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "type": "record"
+    },
+    "account": {
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        }
+      },
+      "required": [
+        "did"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "studio.awoo.block",
+  "lexicon": 1
+}

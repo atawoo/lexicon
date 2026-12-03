@@ -27,8 +27,10 @@
             "type": "array"
           },
           "cover": {
-            "ref": "studio.awoo.defs#image",
-            "type": "ref"
+            "accept": [
+              "image/*"
+            ],
+            "type": "blob"
           },
           "labels": {
             "refs": [

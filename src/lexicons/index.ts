@@ -1,2 +1,9 @@
+export * as StudioAwooBlock from "./types/studio/awoo/block.js";
 export * as StudioAwooDefs from "./types/studio/awoo/defs.js";
+export * as StudioAwooFavorite from "./types/studio/awoo/favorite.js";
+export * as StudioAwooFolder from "./types/studio/awoo/folder.js";
+export * as StudioAwooFolderItem from "./types/studio/awoo/folderItem.js";
+export * as StudioAwooProfile from "./types/studio/awoo/profile.js";
 export * as StudioAwooSubmission from "./types/studio/awoo/submission.js";
+export * as StudioAwooTag from "./types/studio/awoo/tag.js";
+export * as StudioAwooWatch from "./types/studio/awoo/watch.js";
