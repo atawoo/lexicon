@@ -4,9 +4,11 @@ export default document({
 	id: 'studio.awoo.tag',
 	defs: {
 		// one tagger's opinions on one subject, never a copy of the current tag set.
-		// key is derived from the subject URI, so there is one record per tagger per subject.
+		// per tagger and subject, only the most recent record (by repo order, not createdAt) counts.
+		// a tag that isn't normalized (see src/tag.ts) is discarded, as is a tag in both present and absent;
+		// the rest of the record still counts.
 		main: record({
-			key: 'any',
+			key: 'tid',
 			record: object({
 				properties: {
 					// submission or app.bsky.feed.post; unversioned, tags survive edits
@@ -22,7 +24,6 @@ export default document({
 		// object wrapper so per-tag context can be added later without breaking records
 		tag: object({
 			properties: {
-				// raw tag as written by the tagger; normalization (see src/tag.ts) is enforced at ingest, not here
 				tag: required(string({ minGraphemes: 1, maxGraphemes: 64, maxLength: 640 })),
 			},
 		}),

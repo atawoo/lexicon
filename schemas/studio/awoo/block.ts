@@ -3,8 +3,9 @@ import { document, object, record, ref, required, string, union } from '@atcute/
 export default document({
 	id: 'studio.awoo.block',
 	defs: {
+		// duplicates of the same subject count once; unblocking deletes every copy.
 		main: record({
-			key: 'any',
+			key: 'tid',
 			record: object({
 				properties: {
 					subject: required(union({ refs: [ref({ ref: '#account' })] })),

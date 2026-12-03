@@ -7,7 +7,7 @@ const _accountSchema = /*#__PURE__*/ v.object({
 	"did": /*#__PURE__*/ v.didString(),
 });
 const _mainSchema = /*#__PURE__*/ v.record(
-	/*#__PURE__*/ v.string(),
+	/*#__PURE__*/ v.tidString(),
 	/*#__PURE__*/ v.object(
 		{
 			"$type": /*#__PURE__*/ v.literal("studio.awoo.block"),

@@ -28,6 +28,7 @@ export default document({
 		}),
 		link: object({
 			properties: {
+				// only https: links are indexed and rendered
 				uri: required(string({ format: 'uri' })),
 				label: string({ maxGraphemes: 64, maxLength: 640 }),
 			},

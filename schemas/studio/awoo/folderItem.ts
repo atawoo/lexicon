@@ -4,9 +4,9 @@ export default document({
 	id: 'studio.awoo.folderItem',
 	defs: {
 		// one submission in one folder.
-		// key is derived from the folder URI + subject URI, so a submission is in a folder at most once.
+		// duplicates of the same submission in the same folder count once; the most recent one's sortKey wins.
 		main: record({
-			key: 'any',
+			key: 'tid',
 			record: object({
 				properties: {
 					folder: required(string({ format: 'at-uri' })),

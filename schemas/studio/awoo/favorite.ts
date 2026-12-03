@@ -4,9 +4,9 @@ export default document({
 	id: 'studio.awoo.favorite',
 	defs: {
 		// a public bookmark, not a like.
-		// key is derived from the subject URI, so there is one favorite per subject.
+		// duplicates of the same subject count once; unfavoriting deletes every copy.
 		main: record({
-			key: 'any',
+			key: 'tid',
 			record: object({
 				properties: {
 					// submission or app.bsky.feed.post; unversioned, survives edits

@@ -3,8 +3,9 @@ import { document, object, record, required, string } from '@atcute/lexicon-doc/
 export default document({
 	id: 'studio.awoo.watch',
 	defs: {
+		// duplicates of the same subject count once; unwatching deletes every copy.
 		main: record({
-			key: 'any',
+			key: 'tid',
 			record: object({
 				properties: {
 					subject: required(string({ format: 'did' })),
