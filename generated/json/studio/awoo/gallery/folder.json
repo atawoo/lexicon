@@ -4,7 +4,7 @@
       "key": "tid",
       "record": {
         "properties": {
-          "title": {
+          "name": {
             "type": "string",
             "maxGraphemes": 64,
             "maxLength": 640,
@@ -12,19 +12,8 @@
           },
           "description": {
             "type": "string",
-            "maxGraphemes": 10000,
-            "maxLength": 100000
-          },
-          "media": {
-            "items": {
-              "refs": [
-                "studio.awoo.defs#image"
-              ],
-              "type": "union"
-            },
-            "maxLength": 1,
-            "minLength": 1,
-            "type": "array"
+            "maxGraphemes": 2000,
+            "maxLength": 20000
           },
           "cover": {
             "accept": [
@@ -32,11 +21,13 @@
             ],
             "type": "blob"
           },
-          "labels": {
-            "refs": [
-              "com.atproto.label.defs#selfLabels"
+          "sortMode": {
+            "type": "string",
+            "knownValues": [
+              "manual",
+              "newest"
             ],
-            "type": "union"
+            "maxLength": 64
           },
           "createdAt": {
             "type": "string",
@@ -44,9 +35,7 @@
           }
         },
         "required": [
-          "title",
-          "media",
-          "labels",
+          "name",
           "createdAt"
         ],
         "type": "object"
@@ -54,6 +43,6 @@
       "type": "record"
     }
   },
-  "id": "studio.awoo.submission",
+  "id": "studio.awoo.gallery.folder",
   "lexicon": 1
 }

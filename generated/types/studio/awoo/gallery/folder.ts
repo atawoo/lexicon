@@ -6,7 +6,7 @@ const _mainSchema = /*#__PURE__*/ v.record(
 	/*#__PURE__*/ v.tidString(),
 	/*#__PURE__*/ v.object(
 		{
-			"$type": /*#__PURE__*/ v.literal("studio.awoo.folder"),
+			"$type": /*#__PURE__*/ v.literal("studio.awoo.gallery.folder"),
 			/**
 			 * @accept image/*
 			 */
@@ -56,6 +56,6 @@ export const mainSchema = _mainSchema as mainSchema;
 export interface Main extends v.InferInput<typeof mainSchema> {}
 declare module '@atcute/lexicons/ambient' {
 	interface Records {
-		"studio.awoo.folder": mainSchema;
+		"studio.awoo.gallery.folder": mainSchema;
 	}
 }

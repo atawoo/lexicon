@@ -6,7 +6,7 @@
         "properties": {
           "subject": {
             "type": "string",
-            "format": "did"
+            "format": "at-uri"
           },
           "createdAt": {
             "type": "string",
@@ -22,6 +22,6 @@
       "type": "record"
     }
   },
-  "id": "studio.awoo.watch",
+  "id": "studio.awoo.feed.favorite",
   "lexicon": 1
 }

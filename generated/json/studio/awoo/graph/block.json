@@ -5,8 +5,10 @@
       "record": {
         "properties": {
           "subject": {
-            "type": "string",
-            "format": "at-uri"
+            "refs": [
+              "#account"
+            ],
+            "type": "union"
           },
           "createdAt": {
             "type": "string",
@@ -20,8 +22,20 @@
         "type": "object"
       },
       "type": "record"
+    },
+    "account": {
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        }
+      },
+      "required": [
+        "did"
+      ],
+      "type": "object"
     }
   },
-  "id": "studio.awoo.favorite",
+  "id": "studio.awoo.graph.block",
   "lexicon": 1
 }

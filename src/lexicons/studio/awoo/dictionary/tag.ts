@@ -1,7 +1,7 @@
 import { array, document, object, record, ref, required, string } from '@atcute/lexicon-doc/builder';
 
 export default document({
-	id: 'studio.awoo.tag',
+	id: 'studio.awoo.dictionary.tag',
 	defs: {
 		// one tagger's opinions on one subject, never a copy of the current tag set.
 		// per tagger and subject, only the most recent record (by repo order, not createdAt) counts.

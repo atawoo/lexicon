@@ -1,7 +1,7 @@
 import { array, blob, document, object, record, ref, required, string } from '@atcute/lexicon-doc/builder';
 
 export default document({
-	id: 'studio.awoo.profile',
+	id: 'studio.awoo.actor.profile',
 	defs: {
 		// the account's awoo profile; its existence signals the account uses awoo.
 		// missing display fields fall back to app.bsky.actor.profile in the appview.

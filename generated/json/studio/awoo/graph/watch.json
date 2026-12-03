@@ -4,17 +4,9 @@
       "key": "tid",
       "record": {
         "properties": {
-          "folder": {
-            "type": "string",
-            "format": "at-uri"
-          },
           "subject": {
             "type": "string",
-            "format": "at-uri"
-          },
-          "sortKey": {
-            "type": "string",
-            "maxLength": 64
+            "format": "did"
           },
           "createdAt": {
             "type": "string",
@@ -22,7 +14,6 @@
           }
         },
         "required": [
-          "folder",
           "subject",
           "createdAt"
         ],
@@ -31,6 +22,6 @@
       "type": "record"
     }
   },
-  "id": "studio.awoo.folderItem",
+  "id": "studio.awoo.graph.watch",
   "lexicon": 1
 }

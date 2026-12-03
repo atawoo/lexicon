@@ -2,13 +2,13 @@ import type {} from '@atcute/lexicons';
 import * as v from '@atcute/lexicons/validations';
 import type {} from '@atcute/lexicons/ambient';
 import * as ComAtprotoLabelDefs from "@atcute/atproto/types/label/defs";
-import * as StudioAwooDefs from "./defs.js";
+import * as StudioAwooDefs from "../defs.js";
 
 const _mainSchema = /*#__PURE__*/ v.record(
 	/*#__PURE__*/ v.tidString(),
 	/*#__PURE__*/ v.object(
 		{
-			"$type": /*#__PURE__*/ v.literal("studio.awoo.submission"),
+			"$type": /*#__PURE__*/ v.literal("studio.awoo.gallery.submission"),
 			/**
 			 * @accept image/*
 			 */
@@ -64,6 +64,6 @@ export const mainSchema = _mainSchema as mainSchema;
 export interface Main extends v.InferInput<typeof mainSchema> {}
 declare module '@atcute/lexicons/ambient' {
 	interface Records {
-		"studio.awoo.submission": mainSchema;
+		"studio.awoo.gallery.submission": mainSchema;
 	}
 }

@@ -3,12 +3,12 @@ import * as v from '@atcute/lexicons/validations';
 import type {} from '@atcute/lexicons/ambient';
 
 const _featuredSchema = /*#__PURE__*/ v.object({
-	"$type": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.literal("studio.awoo.profile#featured")),
+	"$type": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.literal("studio.awoo.actor.profile#featured")),
 	"subject": /*#__PURE__*/ v.resourceUriString(),
 });
 const _linkSchema = /*#__PURE__*/ v.object(
 	{
-		"$type": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.literal("studio.awoo.profile#link")),
+		"$type": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.literal("studio.awoo.actor.profile#link")),
 		/**
 		 * @maxLength 640
 		 * @maxGraphemes 64
@@ -27,7 +27,7 @@ const _mainSchema = /*#__PURE__*/ v.record(
 	/*#__PURE__*/ v.literal("self"),
 	/*#__PURE__*/ v.object(
 		{
-			"$type": /*#__PURE__*/ v.literal("studio.awoo.profile"),
+			"$type": /*#__PURE__*/ v.literal("studio.awoo.actor.profile"),
 			/**
 			 * @accept image/png, image/jpeg, image/webp
 			 * @maxSize 1000000
@@ -121,6 +121,6 @@ export interface Link extends v.InferInput<typeof linkSchema> {}
 export interface Main extends v.InferInput<typeof mainSchema> {}
 declare module '@atcute/lexicons/ambient' {
 	interface Records {
-		"studio.awoo.profile": mainSchema;
+		"studio.awoo.actor.profile": mainSchema;
 	}
 }

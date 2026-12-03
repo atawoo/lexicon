@@ -6,7 +6,7 @@ const _mainSchema = /*#__PURE__*/ v.record(
 	/*#__PURE__*/ v.tidString(),
 	/*#__PURE__*/ v.object(
 		{
-			"$type": /*#__PURE__*/ v.literal("studio.awoo.tag"),
+			"$type": /*#__PURE__*/ v.literal("studio.awoo.dictionary.tag"),
 			/**
 			 * @maxLength 256
 			 */
@@ -32,7 +32,7 @@ const _mainSchema = /*#__PURE__*/ v.record(
 );
 const _tagSchema = /*#__PURE__*/ v.object(
 	{
-		"$type": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.literal("studio.awoo.tag#tag")),
+		"$type": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.literal("studio.awoo.dictionary.tag#tag")),
 		/**
 		 * @maxLength 640
 		 * @minGraphemes 1
@@ -61,6 +61,6 @@ export interface Main extends v.InferInput<typeof mainSchema> {}
 export interface Tag extends v.InferInput<typeof tagSchema> {}
 declare module '@atcute/lexicons/ambient' {
 	interface Records {
-		"studio.awoo.tag": mainSchema;
+		"studio.awoo.dictionary.tag": mainSchema;
 	}
 }

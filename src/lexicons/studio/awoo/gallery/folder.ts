@@ -1,9 +1,9 @@
 import { blob, document, object, record, required, string } from '@atcute/lexicon-doc/builder';
 
 export default document({
-	id: 'studio.awoo.folder',
+	id: 'studio.awoo.gallery.folder',
 	defs: {
-		// a folder in the author's gallery; membership lives in studio.awoo.folderItem records
+		// a folder in the author's gallery; membership lives in studio.awoo.gallery.folderItem records
 		main: record({
 			key: 'tid',
 			record: object({

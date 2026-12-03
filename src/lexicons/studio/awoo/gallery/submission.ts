@@ -1,7 +1,7 @@
 import { array, blob, document, object, record, ref, required, string, union } from '@atcute/lexicon-doc/builder';
 
 export default document({
-	id: 'studio.awoo.submission',
+	id: 'studio.awoo.gallery.submission',
 	defs: {
 		main: record({
 			key: 'tid',

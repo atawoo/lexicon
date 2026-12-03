@@ -1,7 +1,7 @@
 import { document, object, record, required, string } from '@atcute/lexicon-doc/builder';
 
 export default document({
-	id: 'studio.awoo.folderItem',
+	id: 'studio.awoo.gallery.folderItem',
 	defs: {
 		// one submission in one folder.
 		// duplicates of the same submission in the same folder count once; the most recent one's sortKey wins.
