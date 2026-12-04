@@ -1,7 +1,6 @@
 {
   "name": "@atawoo/lexicon",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.0.2",
   "description": "Lexicons for awoo.studio (studio.awoo.*), with generated TypeScript types and validators",
   "license": "0BSD",
   "repository": {
