@@ -1,0 +1,42 @@
+{
+  "defs": {
+    "main": {
+      "key": "tid",
+      "record": {
+        "properties": {
+          "file": {
+            "accept": [
+              "*/*"
+            ],
+            "type": "blob"
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name of the file, like \"holiday-2026.jpg\". If no name is provided by the user, the original filename should be used.",
+            "maxGraphemes": 256,
+            "maxLength": 2560,
+            "minGraphemes": 1
+          },
+          "alt": {
+            "type": "string",
+            "maxGraphemes": 2000,
+            "maxLength": 20000
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        },
+        "required": [
+          "file",
+          "name",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "type": "record"
+    }
+  },
+  "id": "download.awoo.file",
+  "lexicon": 1
+}

@@ -1,3 +1,7 @@
+export * as DownloadAwooDefs from "./types/download/awoo/defs.js";
+export * as DownloadAwooFile from "./types/download/awoo/file.js";
+export * as DownloadAwooGetFile from "./types/download/awoo/getFile.js";
+export * as DownloadAwooListFiles from "./types/download/awoo/listFiles.js";
 export * as StudioAwooActorDefs from "./types/studio/awoo/actor/defs.js";
 export * as StudioAwooActorGetProfile from "./types/studio/awoo/actor/getProfile.js";
 export * as StudioAwooActorProfile from "./types/studio/awoo/actor/profile.js";

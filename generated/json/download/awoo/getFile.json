@@ -1,0 +1,41 @@
+{
+  "defs": {
+    "main": {
+      "errors": [
+        {
+          "name": "FileNotFound"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "file": {
+              "ref": "download.awoo.defs#fileView",
+              "type": "ref"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "uri": {
+            "type": "string",
+            "format": "at-uri"
+          }
+        },
+        "required": [
+          "uri"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "download.awoo.getFile",
+  "lexicon": 1
+}

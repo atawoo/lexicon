@@ -1,0 +1,88 @@
+{
+  "defs": {
+    "fileView": {
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid"
+        },
+        "author": {
+          "ref": "#authorView",
+          "type": "ref"
+        },
+        "name": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "mimeType": {
+          "type": "string"
+        },
+        "size": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "raw": {
+          "type": "string",
+          "format": "uri"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "indexedAt": {
+          "type": "string",
+          "format": "datetime"
+        }
+      },
+      "required": [
+        "uri",
+        "cid",
+        "author",
+        "name",
+        "mimeType",
+        "size",
+        "url",
+        "raw",
+        "createdAt",
+        "indexedAt"
+      ],
+      "type": "object"
+    },
+    "authorView": {
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        },
+        "handle": {
+          "type": "string",
+          "format": "handle"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "did",
+        "handle"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "download.awoo.defs",
+  "lexicon": 1
+}
