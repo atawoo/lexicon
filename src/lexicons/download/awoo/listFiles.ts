@@ -3,7 +3,6 @@ import { array, document, integer, object, params, query, ref, required, string 
 export default document({
 	id: 'download.awoo.listFiles',
 	defs: {
-		// one account's files, newest first
 		main: query({
 			parameters: params({
 				properties: {
