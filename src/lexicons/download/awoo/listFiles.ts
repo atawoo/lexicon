@@ -9,6 +9,10 @@ export default document({
 					actor: required(string({ format: 'at-identifier' })),
 					limit: integer({ minimum: 1, maximum: 100, default: 50 }),
 					cursor: string(),
+					// part of the file name, case-insensitive
+					q: string({ maxLength: 100 }),
+					// an exact type, like image/png, or a whole group, like image/*
+					mimeType: string({ maxLength: 100 }),
 				},
 			}),
 			output: {

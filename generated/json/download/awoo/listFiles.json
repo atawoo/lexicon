@@ -41,6 +41,14 @@
           },
           "cursor": {
             "type": "string"
+          },
+          "q": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "mimeType": {
+            "type": "string",
+            "maxLength": 100
           }
         },
         "required": [
