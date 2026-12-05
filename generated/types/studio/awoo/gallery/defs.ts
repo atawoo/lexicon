@@ -11,6 +11,7 @@ const _imageViewSchema = /*#__PURE__*/ v.object(
 		get "aspectRatio"() {
 			return /*#__PURE__*/ v.optional(StudioAwooDefs.aspectRatioSchema)
 		},
+		"blurhash": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.string()),
 		"fullsize": /*#__PURE__*/ v.genericUriString(),
 		"original": /*#__PURE__*/ v.genericUriString(),
 		"thumb": /*#__PURE__*/ v.genericUriString(),
@@ -25,6 +26,8 @@ const _submissionViewSchema = /*#__PURE__*/ v.object(
 		get "author"() {
 			return StudioAwooActorDefs.profileViewBasicSchema
 		},
+		"blurhash": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.string()),
+		"blurred": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.genericUriString()),
 		"cid": /*#__PURE__*/ v.cidString(),
 		"createdAt": /*#__PURE__*/ v.datetimeString(),
 		"description": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.string()),
@@ -50,6 +53,7 @@ const _submissionViewBasicSchema = /*#__PURE__*/ v.object(
 		get "author"() {
 			return StudioAwooActorDefs.profileViewBasicSchema
 		},
+		"blurhash": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.string()),
 		"createdAt": /*#__PURE__*/ v.datetimeString(),
 		"indexedAt": /*#__PURE__*/ v.datetimeString(),
 		get "labels"() {

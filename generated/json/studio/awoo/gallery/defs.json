@@ -21,6 +21,9 @@
           "ref": "studio.awoo.defs#aspectRatio",
           "type": "ref"
         },
+        "blurhash": {
+          "type": "string"
+        },
         "mediaType": {
           "type": "string"
         },
@@ -75,9 +78,16 @@
           "type": "string",
           "format": "uri"
         },
+        "blurred": {
+          "type": "string",
+          "format": "uri"
+        },
         "aspectRatio": {
           "ref": "studio.awoo.defs#aspectRatio",
           "type": "ref"
+        },
+        "blurhash": {
+          "type": "string"
         },
         "mediaType": {
           "type": "string"
@@ -140,6 +150,9 @@
         "aspectRatio": {
           "ref": "studio.awoo.defs#aspectRatio",
           "type": "ref"
+        },
+        "blurhash": {
+          "type": "string"
         }
       },
       "required": [

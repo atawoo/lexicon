@@ -12,6 +12,8 @@ export default document({
 				// the cover if there is one, otherwise derived from the media
 				thumb: required(string({ format: 'uri' })),
 				aspectRatio: ref({ ref: 'studio.awoo.defs#aspectRatio' }),
+				// of the thumb; missing until the appview has computed it
+				blurhash: string(),
 				mediaType: required(string()),
 				labels: array({ items: ref({ ref: 'com.atproto.label.defs#label' }) }),
 				createdAt: required(string({ format: 'datetime' })),
@@ -26,7 +28,10 @@ export default document({
 				title: required(string()),
 				description: string(),
 				thumb: required(string({ format: 'uri' })),
+				// the thumb, blurred beyond recognition: for previews of covered work
+				blurred: string({ format: 'uri' }),
 				aspectRatio: ref({ ref: 'studio.awoo.defs#aspectRatio' }),
+				blurhash: string(),
 				mediaType: required(string()),
 				media: required(array({ items: union({ refs: [ref({ ref: '#imageView' })] }) })),
 				labels: array({ items: ref({ ref: 'com.atproto.label.defs#label' }) }),
@@ -42,6 +47,7 @@ export default document({
 				original: required(string({ format: 'uri' })),
 				alt: string(),
 				aspectRatio: ref({ ref: 'studio.awoo.defs#aspectRatio' }),
+				blurhash: string(),
 			},
 		}),
 	},
