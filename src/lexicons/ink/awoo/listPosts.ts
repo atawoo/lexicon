@@ -4,6 +4,7 @@ export default document({
 	id: 'ink.awoo.listPosts',
 	defs: {
 		main: query({
+			description: 'lists a publications published posts',
 			parameters: params({
 				properties: {
 					// its awoo.ink name, as in <name>.awoo.ink

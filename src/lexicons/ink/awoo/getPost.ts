@@ -4,6 +4,7 @@ export default document({
 	id: 'ink.awoo.getPost',
 	defs: {
 		main: query({
+			description: 'get a specific post',
 			parameters: params({
 				properties: {
 					// its awoo.ink name, as in <name>.awoo.ink

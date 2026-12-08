@@ -1,6 +1,7 @@
 {
   "defs": {
     "main": {
+      "description": "lists a publications published posts",
       "errors": [
         {
           "name": "PublicationNotFound"

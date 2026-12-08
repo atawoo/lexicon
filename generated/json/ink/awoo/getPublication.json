@@ -1,6 +1,7 @@
 {
   "defs": {
     "main": {
+      "description": "get a publication by name",
       "errors": [
         {
           "name": "PublicationNotFound"

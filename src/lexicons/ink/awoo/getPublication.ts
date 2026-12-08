@@ -4,6 +4,7 @@ export default document({
 	id: 'ink.awoo.getPublication',
 	defs: {
 		main: query({
+			description: 'get a publication by name',
 			parameters: params({
 				properties: {
 					// its awoo.ink name, as in <name>.awoo.ink

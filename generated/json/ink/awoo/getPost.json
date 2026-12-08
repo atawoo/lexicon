@@ -1,6 +1,7 @@
 {
   "defs": {
     "main": {
+      "description": "get a specific post",
       "errors": [
         {
           "name": "PublicationNotFound"
