@@ -1,0 +1,41 @@
+{
+  "defs": {
+    "main": {
+      "errors": [
+        {
+          "name": "PublicationNotFound"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "publication": {
+              "ref": "ink.awoo.defs#publicationView",
+              "type": "ref"
+            }
+          },
+          "required": [
+            "publication"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "blog": {
+            "type": "string",
+            "maxLength": 32
+          }
+        },
+        "required": [
+          "blog"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "ink.awoo.getPublication",
+  "lexicon": 1
+}

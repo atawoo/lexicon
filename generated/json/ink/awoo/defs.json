@@ -1,0 +1,150 @@
+{
+  "defs": {
+    "publicationView": {
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string",
+          "maxGraphemes": 500,
+          "maxLength": 5000
+        },
+        "description": {
+          "type": "string",
+          "maxGraphemes": 3000,
+          "maxLength": 30000
+        },
+        "theme": {
+          "ref": "#themeView",
+          "type": "ref"
+        },
+        "author": {
+          "ref": "#authorView",
+          "type": "ref"
+        }
+      },
+      "required": [
+        "uri",
+        "name",
+        "url",
+        "title",
+        "author"
+      ],
+      "type": "object"
+    },
+    "themeView": {
+      "properties": {
+        "background": {
+          "type": "string",
+          "maxLength": 7
+        },
+        "foreground": {
+          "type": "string",
+          "maxLength": 7
+        },
+        "accent": {
+          "type": "string",
+          "maxLength": 7
+        },
+        "accentForeground": {
+          "type": "string",
+          "maxLength": 7
+        }
+      },
+      "required": [
+        "background",
+        "foreground",
+        "accent",
+        "accentForeground"
+      ],
+      "type": "object"
+    },
+    "authorView": {
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        },
+        "handle": {
+          "type": "string",
+          "format": "handle"
+        }
+      },
+      "required": [
+        "did",
+        "handle"
+      ],
+      "type": "object"
+    },
+    "postView": {
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri"
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid"
+        },
+        "path": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string",
+          "maxGraphemes": 500,
+          "maxLength": 5000
+        },
+        "description": {
+          "type": "string",
+          "maxGraphemes": 3000,
+          "maxLength": 30000
+        },
+        "tags": {
+          "items": {
+            "type": "string",
+            "maxGraphemes": 128,
+            "maxLength": 1280
+          },
+          "type": "array"
+        },
+        "coverImage": {
+          "type": "string",
+          "format": "uri"
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "datetime"
+        }
+      },
+      "required": [
+        "uri",
+        "cid",
+        "path",
+        "url",
+        "title",
+        "publishedAt"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "ink.awoo.defs",
+  "lexicon": 1
+}

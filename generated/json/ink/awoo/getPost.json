@@ -1,0 +1,52 @@
+{
+  "defs": {
+    "main": {
+      "errors": [
+        {
+          "name": "PublicationNotFound"
+        },
+        {
+          "name": "PostNotFound"
+        }
+      ],
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "properties": {
+            "post": {
+              "ref": "ink.awoo.defs#postView",
+              "type": "ref"
+            },
+            "record": {
+              "type": "unknown"
+            }
+          },
+          "required": [
+            "post",
+            "record"
+          ],
+          "type": "object"
+        }
+      },
+      "parameters": {
+        "properties": {
+          "blog": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "blog",
+          "path"
+        ],
+        "type": "params"
+      },
+      "type": "query"
+    }
+  },
+  "id": "ink.awoo.getPost",
+  "lexicon": 1
+}
