@@ -1,0 +1,317 @@
+{
+  "defs": {
+    "main": {
+      "properties": {
+        "blocks": {
+          "items": {
+            "refs": [
+              "#text",
+              "#heading",
+              "#list",
+              "#image",
+              "#code",
+              "#diagram",
+              "#quote",
+              "#divider"
+            ],
+            "type": "union"
+          },
+          "maxLength": 1000,
+          "type": "array"
+        }
+      },
+      "required": [
+        "blocks"
+      ],
+      "type": "object"
+    },
+    "text": {
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxGraphemes": 10000,
+          "maxLength": 100000
+        },
+        "facets": {
+          "items": {
+            "ref": "#facet",
+            "type": "ref"
+          },
+          "maxLength": 1000,
+          "type": "array"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "heading": {
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxGraphemes": 300,
+          "maxLength": 3000
+        },
+        "facets": {
+          "items": {
+            "ref": "#facet",
+            "type": "ref"
+          },
+          "maxLength": 1000,
+          "type": "array"
+        },
+        "level": {
+          "maximum": 3,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text",
+        "level"
+      ],
+      "type": "object"
+    },
+    "list": {
+      "properties": {
+        "ordered": {
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "ref": "#listItem",
+            "type": "ref"
+          },
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    },
+    "listItem": {
+      "properties": {
+        "blocks": {
+          "items": {
+            "refs": [
+              "#text",
+              "#heading",
+              "#list",
+              "#image",
+              "#code",
+              "#diagram",
+              "#quote",
+              "#divider"
+            ],
+            "type": "union"
+          },
+          "maxLength": 100,
+          "type": "array"
+        }
+      },
+      "required": [
+        "blocks"
+      ],
+      "type": "object"
+    },
+    "image": {
+      "properties": {
+        "image": {
+          "accept": [
+            "image/*"
+          ],
+          "type": "blob"
+        },
+        "alt": {
+          "type": "string",
+          "maxGraphemes": 2000,
+          "maxLength": 20000
+        },
+        "aspectRatio": {
+          "ref": "#aspectRatio",
+          "type": "ref"
+        }
+      },
+      "required": [
+        "image"
+      ],
+      "type": "object"
+    },
+    "code": {
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "type": "object"
+    },
+    "diagram": {
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "syntax": {
+          "type": "string",
+          "knownValues": [
+            "mermaid"
+          ],
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "source",
+        "syntax"
+      ],
+      "type": "object"
+    },
+    "quote": {
+      "properties": {
+        "blocks": {
+          "items": {
+            "refs": [
+              "#text",
+              "#heading",
+              "#list",
+              "#image",
+              "#code",
+              "#diagram",
+              "#divider"
+            ],
+            "type": "union"
+          },
+          "maxLength": 100,
+          "type": "array"
+        }
+      },
+      "required": [
+        "blocks"
+      ],
+      "type": "object"
+    },
+    "divider": {
+      "type": "object"
+    },
+    "aspectRatio": {
+      "properties": {
+        "width": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "height": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "type": "object"
+    },
+    "facet": {
+      "properties": {
+        "index": {
+          "ref": "#byteSlice",
+          "type": "ref"
+        },
+        "features": {
+          "items": {
+            "refs": [
+              "#bold",
+              "#italic",
+              "#underline",
+              "#strike",
+              "#codeSpan",
+              "#link",
+              "#size"
+            ],
+            "type": "union"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "index",
+        "features"
+      ],
+      "type": "object"
+    },
+    "byteSlice": {
+      "properties": {
+        "byteStart": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "byteEnd": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "byteStart",
+        "byteEnd"
+      ],
+      "type": "object"
+    },
+    "bold": {
+      "type": "object"
+    },
+    "italic": {
+      "type": "object"
+    },
+    "underline": {
+      "type": "object"
+    },
+    "strike": {
+      "type": "object"
+    },
+    "codeSpan": {
+      "type": "object"
+    },
+    "link": {
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "uri"
+      ],
+      "type": "object"
+    },
+    "size": {
+      "properties": {
+        "value": {
+          "type": "string",
+          "knownValues": [
+            "tiny",
+            "whisper",
+            "yell",
+            "scream"
+          ],
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
+    }
+  },
+  "id": "ink.awoo.content",
+  "lexicon": 1
+}
