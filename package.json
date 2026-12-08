@@ -1,7 +1,7 @@
 {
   "name": "@atawoo/lexicon",
-  "version": "0.0.4",
-  "description": "Lexicons for awoo.studio (studio.awoo.*), with generated TypeScript types and validators",
+  "version": "0.0.5",
+  "description": "Lexicons & TypeScript types for awoo.studio, awoo.download and awoo.ink.",
   "license": "0BSD",
   "repository": {
     "type": "git",
