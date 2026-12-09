@@ -58,6 +58,45 @@ const _codeSchema = /*#__PURE__*/ v.object(
 const _codeSpanSchema = /*#__PURE__*/ v.object({
 	"$type": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.literal("ink.awoo.content#codeSpan")),
 });
+const _columnSchema = /*#__PURE__*/ v.object(
+	{
+		"$type": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.literal("ink.awoo.content#column")),
+		/**
+		 * @maxLength 100
+		 */
+		get "blocks"() {
+			return /*#__PURE__*/ v.constrain(
+				/*#__PURE__*/ v.array(/*#__PURE__*/ v.variant([
+					codeSchema,
+					diagramSchema,
+					dividerSchema,
+					headingSchema,
+					imageSchema,
+					listSchema,
+					quoteSchema,
+					textSchema
+				])),
+				[/*#__PURE__*/ v.arrayLength(0, 100)]
+			)
+		},
+		"grow": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.boolean()),
+	}
+);
+const _columnsSchema = /*#__PURE__*/ v.object(
+	{
+		"$type": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.literal("ink.awoo.content#columns")),
+		/**
+		 * @minLength 2
+		 * @maxLength 3
+		 */
+		get "columns"() {
+			return /*#__PURE__*/ v.constrain(
+				/*#__PURE__*/ v.array(columnSchema),
+				[/*#__PURE__*/ v.arrayLength(2, 3)]
+			)
+		},
+	}
+);
 const _diagramSchema = /*#__PURE__*/ v.object(
 	{
 		"$type": /*#__PURE__*/ v.optional(/*#__PURE__*/ v.literal("ink.awoo.content#diagram")),
@@ -214,6 +253,7 @@ const _mainSchema = /*#__PURE__*/ v.object(
 			return /*#__PURE__*/ v.constrain(
 				/*#__PURE__*/ v.array(/*#__PURE__*/ v.variant([
 					codeSchema,
+					columnsSchema,
 					diagramSchema,
 					dividerSchema,
 					headingSchema,
@@ -297,6 +337,8 @@ type bold$schematype = typeof _boldSchema;
 type byteSlice$schematype = typeof _byteSliceSchema;
 type code$schematype = typeof _codeSchema;
 type codeSpan$schematype = typeof _codeSpanSchema;
+type column$schematype = typeof _columnSchema;
+type columns$schematype = typeof _columnsSchema;
 type diagram$schematype = typeof _diagramSchema;
 type divider$schematype = typeof _dividerSchema;
 type facet$schematype = typeof _facetSchema;
@@ -322,6 +364,10 @@ export interface byteSliceSchema extends byteSlice$schematype {}
 export interface codeSchema extends code$schematype {}
 
 export interface codeSpanSchema extends codeSpan$schematype {}
+
+export interface columnSchema extends column$schematype {}
+
+export interface columnsSchema extends columns$schematype {}
 
 export interface diagramSchema extends diagram$schematype {}
 
@@ -357,6 +403,8 @@ export const boldSchema = _boldSchema as boldSchema;
 export const byteSliceSchema = _byteSliceSchema as byteSliceSchema;
 export const codeSchema = _codeSchema as codeSchema;
 export const codeSpanSchema = _codeSpanSchema as codeSpanSchema;
+export const columnSchema = _columnSchema as columnSchema;
+export const columnsSchema = _columnsSchema as columnsSchema;
 export const diagramSchema = _diagramSchema as diagramSchema;
 export const dividerSchema = _dividerSchema as dividerSchema;
 export const facetSchema = _facetSchema as facetSchema;
@@ -382,6 +430,10 @@ export interface ByteSlice extends v.InferInput<typeof byteSliceSchema> {}
 export interface Code extends v.InferInput<typeof codeSchema> {}
 
 export interface CodeSpan extends v.InferInput<typeof codeSpanSchema> {}
+
+export interface Column extends v.InferInput<typeof columnSchema> {}
+
+export interface Columns extends v.InferInput<typeof columnsSchema> {}
 
 export interface Diagram extends v.InferInput<typeof diagramSchema> {}
 

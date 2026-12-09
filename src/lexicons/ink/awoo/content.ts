@@ -8,6 +8,13 @@ const blocks = (maxLength: number, except?: string) =>
 		items: union({ refs: BLOCKS.filter((b) => b !== except).map((b) => ref({ ref: b })) }),
 	});
 
+// columns only sit at the top level of a post, never inside anything
+const topLevelBlocks = (maxLength: number) =>
+	array({
+		maxLength,
+		items: union({ refs: [...BLOCKS, '#columns'].map((b) => ref({ ref: b })) }),
+	});
+
 const facets = () => array({ maxLength: 1000, items: ref({ ref: '#facet' }) });
 
 export default document({
@@ -15,7 +22,7 @@ export default document({
 	defs: {
 		main: object({
 			properties: {
-				blocks: required(blocks(1000)),
+				blocks: required(topLevelBlocks(1000)),
 			},
 		}),
 
@@ -71,6 +78,19 @@ export default document({
 		}),
 		divider: object({
 			properties: {},
+		}),
+		// side by side, stacked on narrow screens; equal widths unless one grows
+		columns: object({
+			properties: {
+				columns: required(array({ minLength: 2, maxLength: 3, items: ref({ ref: '#column' }) })),
+			},
+		}),
+		column: object({
+			properties: {
+				blocks: required(blocks(100)),
+				// takes twice the room of the others; readers use the first one marked
+				grow: boolean(),
+			},
 		}),
 
 		aspectRatio: object({

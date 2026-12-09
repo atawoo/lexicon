@@ -12,7 +12,8 @@
               "#code",
               "#diagram",
               "#quote",
-              "#divider"
+              "#divider",
+              "#columns"
             ],
             "type": "union"
           },
@@ -202,6 +203,51 @@
       "type": "object"
     },
     "divider": {
+      "type": "object"
+    },
+    "columns": {
+      "properties": {
+        "columns": {
+          "items": {
+            "ref": "#column",
+            "type": "ref"
+          },
+          "maxLength": 3,
+          "minLength": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns"
+      ],
+      "type": "object"
+    },
+    "column": {
+      "properties": {
+        "blocks": {
+          "items": {
+            "refs": [
+              "#text",
+              "#heading",
+              "#list",
+              "#image",
+              "#code",
+              "#diagram",
+              "#quote",
+              "#divider"
+            ],
+            "type": "union"
+          },
+          "maxLength": 100,
+          "type": "array"
+        },
+        "grow": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "blocks"
+      ],
       "type": "object"
     },
     "aspectRatio": {
